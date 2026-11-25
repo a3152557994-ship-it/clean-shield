@@ -1,6 +1,7 @@
 # 🚀 净盾 CleanShield · 小红书爆款引流 × 闲鱼自动发货 × App Store 转化实战包
 
 > **红灯平台手发提醒**：小红书与闲鱼请直接使用下方已排版好的高清图片与文案手动发布（防脚本风控限流）。图片均已生成在同级 `release/` 目录及 `/Users/wang/OPC/media/20261119-clean-shield/social/`。
+> ✅ **2026-11-21 实测上架状态**：iOS 1.0.0 与 3 档内购已通过苹果审核并正式上线全球 174 区（美区 `https://apps.apple.com/us/app/id6836843272` · 港区 `https://apps.apple.com/hk/app/id6836843272` · 台区 `https://apps.apple.com/tw/app/id6836843272`，均实测 `HTTP 200`）；中国大陆区暂因 `ICP_NUMBER_MISSING` 待补备案，大陆用户优先用免费公网寻路页 + 闲鱼 ¥6.9 安卓/全品牌清净包承接！
 
 ---
 
@@ -71,3 +72,19 @@ https://a3152557994-ship-it.github.io/clean-shield/
 https://a3152557994-ship-it.github.io/clean-shield/downloads/clean-shield-android-kit.zip
 按网页选您的手机品牌，3分钟挨个打勾关完立马清净！
 ```
+
+---
+
+## 三、 海外美元直出帖（Reddit `r/iosapps` / `r/privacy` / X，零 ICP 限制立即转化美元内购）
+- **实测可用直达链接**：`https://apps.apple.com/us/app/id6836843272`
+- **标题**：`I built CleanShield for iOS: zero-permission Safari ad blocker (never reads passwords/browsing data) + 1-tap photo GPS/EXIF scrubber`
+- **正文**：
+  > Most iOS ad blockers ask for full "Read & Alter Webpages" permissions or break banking/map websites. And sending original photos still silently leaks your exact home GPS coordinates.
+  >
+  > I just shipped **CleanShield** on the App Store (100% offline, native Safari Content Blocker rules):
+  > - **Static Native Safari Blocking**: Zero background VPN drain, never inspects your passwords or banking pages.
+  > - **1-Tap Local Photo EXIF / GPS Scrubber**: Strip exact location coordinates before sharing photos online.
+  > - **Interactive Privacy Hardening Checklist**: Step-by-step paths to kill ad tracking & shake-to-open ad redirects.
+  >
+  > App Store (US/Global): https://apps.apple.com/us/app/id6836843272
+  > Free web privacy checklist & local GPS scrubber: https://a3152557994-ship-it.github.io/clean-shield/

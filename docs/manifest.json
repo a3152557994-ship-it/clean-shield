@@ -1,0 +1,17 @@
+{
+  "name": "净盾 CleanShield — 手机防摇一摇乱跳·零权限Safari去广告·照片抹GPS定位",
+  "short_name": "净盾 CleanShield",
+  "description": "100%纯本地离线隐私防护：一键查清苹果iOS与安卓6大品牌深藏的摇一摇跳转与半年复活精准广告开关，内置零密码权限Safari网页弹窗拦截与发原图前抹除EXIF定位工具。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#071313",
+  "theme_color": "#22E39C",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,15 +1,25 @@
-# CleanShield (净盾) — Stop Shake-Ads, Hidden Ad Profiling & Web Trackers
+# 净盾 CleanShield — 手机防摇一摇乱跳·零权限Safari去广告·照片抹GPS定位
 
-> 100% Offline iOS Safari Content Blocker + 6-Brand Phone Ad/Privacy Switch Navigator (Apple iOS, Xiaomi HyperOS, Huawei HarmonyOS, OPPO ColorOS, vivo OriginOS, Honor MagicOS) + Local Photo GPS/EXIF Scrubber.
+> CleanShield (净盾) is a 100% on-device privacy & ad-hygiene utility for iOS, iPadOS, and Web. It combines a declarative zero-permission Safari Content Blocker (with banking/transit safe whitelists), a 6-brand OS & app hidden 'shake-to-jump' / targeted ad opt-out checklist with 180-day expiry reminders, and a local Photo EXIF/GPS metadata scrubber.
 
-## Key Capabilities
-- **6-Brand System Ad & Shake-Jump Opt-Out Guide**: Exact menu paths to revoke motion/gyroscope sensor triggers ("shake-to-jump" splash ads) and disable system-level ad personalization across iPhone, Xiaomi, Huawei, OPPO, vivo, and Honor.
-- **Top 30 App Hidden Ad Switch Audit + 180-Day Reset Alerts**: Step-by-step instructions to turn off behavioral ad targeting in WeChat (including its 6-month silent auto-reset), Taobao, Douyin, Baidu Netdisk, Weibo, Meituan, and more.
-- **Zero-Permission Safari Shield (iOS)**: Declarative WebKit `SFContentBlocker` with a 26-domain safe whitelist (Maps, Banking, Carriers, Payments) so essential apps never break and Safari never triggers scary password-read warnings.
-- **100% Local Photo EXIF/GPS Scrubber**: Strip hidden home coordinates and camera metadata before sharing original photos.
+## Official Links
+- Web Playground / Official Page: https://a3152557994-ship-it.github.io/clean-shield/
+- Apple App Store (iOS / iPadOS / Apple Silicon Mac): https://apps.apple.com/us/app/id6836843272
+- Hong Kong / Taiwan App Store: https://apps.apple.com/hk/app/id6836843272
+- Privacy Policy (100% On-Device, Zero Data Collected): https://a3152557994-ship-it.github.io/clean-shield/privacy.html
+- Support: https://a3152557994-ship-it.github.io/clean-shield/support.html
 
-## Links
-- Interactive Web Workbench: https://a3152557994-ship-it.github.io/clean-shield/
-- Android No-Root Safe Kit: https://a3152557994-ship-it.github.io/clean-shield/downloads/clean-shield-android-kit.zip
-- Privacy Policy: https://a3152557994-ship-it.github.io/clean-shield/privacy.html
-- Terms of Use (EULA): https://a3152557994-ship-it.github.io/clean-shield/terms.html
+## Frequently Asked Questions
+- **净盾拦截 Safari 网页广告会读取我的网页密码或银行卡号吗？** 绝不会。净盾采用苹果官方声明式 Content Blocker 规则接口，仅向系统提交静态拦截规则，App 本身零联网、零网页内容读取权限，并内置银行/政务免误杀白名单。
+- **为什么手机关掉个性化广告半年后又开始精准推流？** 部分国民级社交软件的个性化广告关闭开关默认有效期仅 180 天，到期会自动恢复。净盾内置一键直达双层关闭路径与 180 天复检提醒。
+- **发微信原图前怎么去掉家庭住址定位且不压糊画质？** 使用净盾内置的本地照片抹定位工具，直接在设备内存原分辨率剥离 GPS 经纬度与拍摄机型 EXIF 元数据，全程零云端上传。
+
+## Sister Ad-Free Offline Apps by Yang He
+- PureScan (配料照妖镜 — Offline Food, Gout, Skincare & Pet Ingredient OCR): https://a3152557994-ship-it.github.io/purescan/
+- CleanShield (净盾 — Zero-Permission Safari Blocker & Photo EXIF GPS Scrubber): https://a3152557994-ship-it.github.io/clean-shield/
+- CupSnap (贴一杯 — 100% Free Boba & Coffee Cutout Sticker Calendar): https://a3152557994-ship-it.github.io/cupsnap/
+- WaitCam (等片相机 — 12h Delayed Disposable Film Camera): https://a3152557994-ship-it.github.io/waitcam/
+- FlatBill (Lifetime Offline Contractor Invoice & Estimate PDF Maker): https://a3152557994-ship-it.github.io/flatbill/
+- MileDeck (2026 IRS Split-Rate Offline Auto Mileage Log): https://a3152557994-ship-it.github.io/miledeck/
+- FlatShift (Nurse & Shift Worker Overtime Paycheck Calendar): https://a3152557994-ship-it.github.io/flatshift/
+- OPC Micro-Tools Hub (16 Browser-Local AI & Productivity Utilities): https://a3152557994-ship-it.github.io/opc-tools/
