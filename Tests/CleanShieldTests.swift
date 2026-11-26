@@ -2,6 +2,7 @@ import XCTest
 import ImageIO
 import UniformTypeIdentifiers
 import UIKit
+import WebKit
 @testable import CleanShield
 
 final class CleanShieldTests: XCTestCase {
@@ -79,5 +80,60 @@ final class CleanShieldTests: XCTestCase {
         let fullIDs = Set(AuditCatalog.items.map(\.id))
         let fullScore = AuditCatalog.calculateScore(completedIDs: fullIDs)
         XCTAssertEqual(fullScore, 100)
+    }
+
+    @MainActor
+    func testExpanded800DomainsAnd80AntiJumpSelectorsCompileInWebKitContentBlocker() async throws {
+        let totalDomains = BlockerRuleCompiler.adDomains.count + BlockerRuleCompiler.trackerDomains.count
+        XCTAssertGreaterThanOrEqual(totalDomains, 800, "Must contain 800+ real ad & tracker domains")
+        XCTAssertEqual(
+            Set(BlockerRuleCompiler.adDomains + BlockerRuleCompiler.trackerDomains).count,
+            totalDomains,
+            "All ad & tracker domains must be unique"
+        )
+        for dom in BlockerRuleCompiler.adDomains + BlockerRuleCompiler.trackerDomains {
+            XCTAssertNotNil(BlockerRuleCompiler.sanitizeDomain(dom), "Invalid domain format: \(dom)")
+        }
+
+        XCTAssertGreaterThanOrEqual(
+            BlockerRuleCompiler.totalAntiJumpSelectorCount,
+            80,
+            "Must contain 80+ anti-jump & anti-overlay CSS selectors"
+        )
+
+        let coveredSites = Set(BlockerRuleCompiler.siteSpecificAntiJumpRules.flatMap(\.domains))
+        for expected in ["zhihu.com", "baidu.com", "csdn.net", "xiaohongshu.com", "weibo.com", "bilibili.com", "toutiao.com", "sohu.com", "163.com"] {
+            XCTAssertTrue(coveredSites.contains(expected), "Missing mobile anti-jump site coverage for \(expected)")
+        }
+
+        // Compile full Pro ruleset (including all 800+ domains, 80+ anti-jump CSS rules & iron whitelist) inside real WebKit engine!
+        var proConfig = ShieldBlockerConfig()
+        proConfig.blockWebAds = true
+        proConfig.blockTrackers = true
+        proConfig.enableIronWhitelist = true
+        proConfig.blockJumpBannersPro = true
+        proConfig.customBlockedDomains = ["popup.malicious-example.net"]
+        proConfig.customWhitelistDomains = ["trusted.partner-example.com"]
+
+        let jsonData = try BlockerRuleCompiler.compileJSONData(config: proConfig, isPro: true)
+        let jsonString = try XCTUnwrap(String(data: jsonData, encoding: .utf8))
+        XCTAssertLessThan(jsonData.count, 5 * 1024 * 1024, "Compiled JSON must stay compact and well under Safari limits")
+
+        let compiledRuleList = try await WKContentRuleListStore.default().compileContentRuleList(
+            forIdentifier: "CleanShieldProValidationTest",
+            encodedContentRuleList: jsonString
+        )
+        XCTAssertNotNil(compiledRuleList, "WebKit Content Blocker engine must compile all rules with zero syntax/regex/CSS errors")
+        try? await WKContentRuleListStore.default().removeContentRuleList(forIdentifier: "CleanShieldProValidationTest")
+
+        // Also verify default Free tier ruleset compiles cleanly in WebKit
+        let freeData = try BlockerRuleCompiler.compileJSONData(config: ShieldBlockerConfig(), isPro: false)
+        let freeString = try XCTUnwrap(String(data: freeData, encoding: .utf8))
+        let compiledFreeList = try await WKContentRuleListStore.default().compileContentRuleList(
+            forIdentifier: "CleanShieldFreeValidationTest",
+            encodedContentRuleList: freeString
+        )
+        XCTAssertNotNil(compiledFreeList)
+        try? await WKContentRuleListStore.default().removeContentRuleList(forIdentifier: "CleanShieldFreeValidationTest")
     }
 }
