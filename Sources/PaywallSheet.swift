@@ -254,9 +254,9 @@ struct PaywallSheet: View {
                             .padding(.vertical, 14)
                             .background(Color(red: 0.06, green: 0.65, blue: 0.46), in: RoundedRectangle(cornerRadius: 14))
                     }
-                    Button(appState.lang == .zh ? "先开通月卡体验 — \(storeManager.displayPrice(for: SharedConstants.monthlyProductID, lang: appState.lang))/月" : "Try Monthly — \(storeManager.displayPrice(for: SharedConstants.monthlyProductID, lang: appState.lang))/mo") {
+                    Button(appState.lang == .zh ? "先免费试用 7 天（后 \(storeManager.displayPrice(for: SharedConstants.yearlyProductID, lang: appState.lang))/年）" : "Start 7-Day Free Trial (then \(storeManager.displayPrice(for: SharedConstants.yearlyProductID, lang: appState.lang))/yr)") {
                         Task {
-                            let ok = await storeManager.purchase(SharedConstants.monthlyProductID, lang: appState.lang)
+                            let ok = await storeManager.purchase(SharedConstants.yearlyProductID, lang: appState.lang)
                             if ok { showAbandonSheet = false; dismiss() }
                         }
                     }
