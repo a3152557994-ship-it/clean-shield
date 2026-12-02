@@ -1,5 +1,6 @@
 import Foundation
 import StoreKit
+import UserNotifications
 
 @MainActor
 public final class StoreManager: ObservableObject {
@@ -48,13 +49,13 @@ public final class StoreManager: ObservableObject {
             return product.displayPrice
         }
         switch (id, lang) {
-        case (SharedConstants.monthlyProductID, .zh): return "¥3.00"
-        case (SharedConstants.monthlyProductID, .en): return "$0.99"
-        case (SharedConstants.yearlyProductID, .zh): return "¥12.00"
-        case (SharedConstants.yearlyProductID, .en): return "$3.99"
-        case (SharedConstants.lifetimeProductID, .zh): return "¥25.00"
-        case (SharedConstants.lifetimeProductID, .en): return "$6.99"
-        default: return lang == .zh ? "¥25.00" : "$6.99"
+        case (SharedConstants.monthlyProductID, .zh): return "¥12.00"
+        case (SharedConstants.monthlyProductID, .en): return "$2.99"
+        case (SharedConstants.yearlyProductID, .zh): return "¥38.00"
+        case (SharedConstants.yearlyProductID, .en): return "$9.99"
+        case (SharedConstants.lifetimeProductID, .zh): return "¥68.00"
+        case (SharedConstants.lifetimeProductID, .en): return "$19.99"
+        default: return lang == .zh ? "¥68.00" : "$19.99"
         }
     }
 
@@ -80,6 +81,9 @@ public final class StoreManager: ObservableObject {
                 if case .verified(let tx) = verification {
                     await tx.finish()
                     unlockPro()
+                    if productID == SharedConstants.yearlyProductID {
+                        schedule7DayTrialReminder(lang: lang)
+                    }
                     statusMessage = lang == .zh ? "🎉 已成功解锁净盾 Pro 全部权益！" : "🎉 CleanShield Pro unlocked!"
                     return true
                 } else {
@@ -135,6 +139,22 @@ public final class StoreManager: ObservableObject {
     private func unlockPro() {
         isProUnlocked = true
         defaults.set(true, forKey: SharedConstants.isProUnlockedKey)
+    }
+
+    private func schedule7DayTrialReminder(lang: AppLang) {
+        let center = UNUserNotificationCenter.current()
+        center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
+            guard granted else { return }
+            let content = UNMutableNotificationContent()
+            content.title = lang == .zh ? "净盾 Pro · 7天免费试用后天到期" : "CleanShield Pro · Trial Ends in 48h"
+            content.body = lang == .zh
+                ? "你的 7 天免费试用还剩 48 小时。如不打算续费，可随时在「设置 → 订阅」一键取消。"
+                : "Your 7-day free trial ends in 48 hours. Cancel anytime in iOS Settings > Subscriptions."
+            content.sound = .default
+            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 5 * 24 * 3600, repeats: false)
+            let req = UNNotificationRequest(identifier: "cleanshield.trial.reminder", content: content, trigger: trigger)
+            center.add(req)
+        }
     }
 
     private func observeTransactionUpdates() -> Task<Void, Never> {

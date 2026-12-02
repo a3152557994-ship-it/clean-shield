@@ -5,7 +5,36 @@ struct PaywallSheet: View {
     @EnvironmentObject private var storeManager: StoreManager
     @Environment(\.dismiss) private var dismiss
 
-    @State private var selectedPlanID: String = SharedConstants.lifetimeProductID
+    @State private var selectedPlanID: String = SharedConstants.yearlyProductID
+    @State private var showAbandonSheet: Bool = false
+    @State private var abandonSecondsLeft: Int = 0
+
+    private let abandonShownKey = "cleanshield.paywall.abandonOfferShown"
+    private let abandonExpKey = "cleanshield.paywall.abandonOfferExpiry"
+
+    private var canShowAbandonSheet: Bool {
+        !storeManager.isProUnlocked && !UserDefaults.standard.bool(forKey: abandonShownKey)
+    }
+
+    private func attemptDismiss() {
+        if canShowAbandonSheet {
+            UserDefaults.standard.set(true, forKey: abandonShownKey)
+            let now = Date().timeIntervalSince1970
+            var exp = UserDefaults.standard.double(forKey: abandonExpKey)
+            if exp <= 0 {
+                exp = now + 24 * 3600
+                UserDefaults.standard.set(exp, forKey: abandonExpKey)
+            }
+            abandonSecondsLeft = max(0, Int(exp - now))
+            showAbandonSheet = true
+        } else {
+            dismiss()
+        }
+    }
+
+    private func formatCountdown(_ secs: Int) -> String {
+        String(format: "%02d:%02d:%02d", secs / 3600, (secs % 3600) / 60, secs % 60)
+    }
 
     var body: some View {
         NavigationStack {
@@ -81,28 +110,42 @@ struct PaywallSheet: View {
 
                     VStack(spacing: 10) {
                         planOptionCard(
-                            id: SharedConstants.lifetimeProductID,
-                            badge: appState.lang == .zh ? "🔥 90% 用户首选 · 一杯奶茶钱永久买断" : "🔥 BEST VALUE · ONE-TIME LIFETIME",
-                            title: appState.lang == .zh ? "永久买断版（无自动续费）" : "Lifetime Unlock (Pay Once)",
-                            subtitle: appState.lang == .zh ? "原价 ¥68 · 一次付清永久包后续新机型与规则更新" : "Pay once, own forever including all future rule updates",
-                            price: storeManager.displayPrice(for: SharedConstants.lifetimeProductID, lang: appState.lang)
+                            id: SharedConstants.yearlyProductID,
+                            badge: appState.lang == .zh ? "🔥 7天免费试 · 省 72%（每天 ¥0.10）" : "🔥 7-DAY FREE · 72% OFF ($0.02/day)",
+                            title: appState.lang == .zh ? "年度省心订阅（7天免费试用）" : "Annual Plan (7-Day Free Trial)",
+                            subtitle: appState.lang == .zh ? "原月付合 ¥144/年 · 今日 ¥0 开启，第 5 天推送提醒绝不偷扣" : "Just $0.02/day · Save 72% vs $35.88/yr monthly · Day-5 reminder",
+                            price: storeManager.displayPrice(for: SharedConstants.yearlyProductID, lang: appState.lang) + (appState.lang == .zh ? "/年" : "/yr")
                         )
 
                         planOptionCard(
-                            id: SharedConstants.yearlyProductID,
-                            badge: nil,
-                            title: appState.lang == .zh ? "年度省心订阅" : "Annual Plan",
-                            subtitle: appState.lang == .zh ? "折合每月仅 ¥1 · 自动续期可随时在设置取消" : "Auto-renews yearly · Cancel anytime in Settings",
-                            price: storeManager.displayPrice(for: SharedConstants.yearlyProductID, lang: appState.lang) + (appState.lang == .zh ? "/年" : "/yr")
+                            id: SharedConstants.lifetimeProductID,
+                            badge: appState.lang == .zh ? "一次买断省 50% · 永不续费" : "OWN FOREVER · 50% OFF",
+                            title: appState.lang == .zh ? "永久买断版（无自动续费）" : "Lifetime Unlock (Pay Once)",
+                            subtitle: appState.lang == .zh ? "原价 ¥138 · 一次付清永久包后续新机型与规则更新" : "Was $39.99 · Pay once, own forever with future rule updates",
+                            price: storeManager.displayPrice(for: SharedConstants.lifetimeProductID, lang: appState.lang)
                         )
 
                         planOptionCard(
                             id: SharedConstants.monthlyProductID,
                             badge: nil,
                             title: appState.lang == .zh ? "月度灵活体验" : "Monthly Plan",
-                            subtitle: appState.lang == .zh ? "轻巧救急 · 自动续期可随时取消" : "Auto-renews monthly · Cancel anytime",
+                            subtitle: appState.lang == .zh ? "轻巧救急 · 自动续期可随时取消" : "Flexible monthly billing · Cancel anytime",
                             price: storeManager.displayPrice(for: SharedConstants.monthlyProductID, lang: appState.lang) + (appState.lang == .zh ? "/月" : "/mo")
                         )
+                    }
+
+                    if selectedPlanID == SharedConstants.yearlyProductID {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(appState.lang == .zh ? "7 天免费试用透明时间轴（绝不悄悄扣费）" : "HOW YOUR 7-DAY FREE TRIAL WORKS")
+                                .font(.caption2.monospaced().weight(.bold))
+                                .foregroundStyle(Color(red: 0.06, green: 0.65, blue: 0.46))
+                            Text(appState.lang == .zh ? "• 今天 (¥0)：立刻解锁全 30+ 关广告图谱与 8 个桌面组件\n• 第 5 天 (提前 48h 提醒)：系统主动推送通知提醒你是否继续\n• 第 7 天：满意自动按 \(storeManager.displayPrice(for: SharedConstants.yearlyProductID, lang: appState.lang))/年续订，随时一键取消" : "• Today ($0): Unlock all 30+ ad guides & 8 home widgets\n• Day 5 (48h reminder): Local alert before renewal\n• Day 7: Auto-renews at \(storeManager.displayPrice(for: SharedConstants.yearlyProductID, lang: appState.lang))/yr (~$0.02/day)")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(12)
+                        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
                     }
 
                     if let msg = storeManager.statusMessage {
@@ -124,8 +167,10 @@ struct PaywallSheet: View {
                             } else {
                                 Text(
                                     selectedPlanID == SharedConstants.lifetimeProductID
-                                        ? (appState.lang == .zh ? "立即永久解锁净盾 Pro" : "Unlock Lifetime Pro Now")
-                                        : (appState.lang == .zh ? "立即订阅解锁 Pro" : "Continue with Selected Plan")
+                                        ? (appState.lang == .zh ? "一次买断永久解锁（\(storeManager.displayPrice(for: SharedConstants.lifetimeProductID, lang: appState.lang))）" : "Unlock Lifetime Pro (\(storeManager.displayPrice(for: SharedConstants.lifetimeProductID, lang: appState.lang)))")
+                                        : selectedPlanID == SharedConstants.yearlyProductID
+                                            ? (appState.lang == .zh ? "0元开启 7 天免费试用（后 \(storeManager.displayPrice(for: SharedConstants.yearlyProductID, lang: appState.lang))/年）" : "Start 7-Day Free Trial (then \(storeManager.displayPrice(for: SharedConstants.yearlyProductID, lang: appState.lang))/yr)")
+                                            : (appState.lang == .zh ? "立即开通月卡（\(storeManager.displayPrice(for: SharedConstants.monthlyProductID, lang: appState.lang))/月）" : "Subscribe Monthly (\(storeManager.displayPrice(for: SharedConstants.monthlyProductID, lang: appState.lang))/mo)")
                                 )
                                 .font(.headline.weight(.bold))
                             }
@@ -146,7 +191,7 @@ struct PaywallSheet: View {
 
                     // Non-hostile exit (prevents 1-star reviews per commercial-playbook)
                     Button {
-                        dismiss()
+                        attemptDismiss()
                     } label: {
                         Text(appState.lang == .zh ? "暂不升级，继续免费使用基础拦截与核心体检 →" : "Not now, keep using Free Core Blocker & Audit →")
                             .font(.footnote.weight(.medium))
@@ -166,8 +211,8 @@ struct PaywallSheet: View {
 
                         Text(
                             appState.lang == .zh
-                                ? "月卡与年卡为自动续期订阅，确认购买后将向 Apple ID 账户扣款；如需取消请在当前计费周期结束至少 24 小时前前往系统「设置 → Apple 账户 → 订阅」关闭。永久买断版为一次性非消耗型内购，永不续费。"
-                                : "Monthly & Annual plans auto-renew unless cancelled at least 24 hours before the end of the current period in Account Settings. Lifetime Unlock is a one-time non-consumable purchase."
+                                ? "月卡与年卡（含 7 天免费试用）为自动续期订阅，确认购买后将向 Apple ID 账户扣款；如需取消请在周期结束至少 24 小时前前往「设置 → Apple 账户 → 订阅」关闭。永久买断版为一次性非消耗型内购。"
+                                : "Monthly & Annual plans (with 7-day free trial) auto-renew unless cancelled at least 24 hours before the end of the current period in Account Settings. Lifetime Unlock is a one-time non-consumable purchase."
                         )
                         .font(.system(size: 10))
                         .foregroundStyle(.secondary)
@@ -181,12 +226,50 @@ struct PaywallSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {
-                        dismiss()
+                        attemptDismiss()
                     } label: {
                         Image(systemName: "xmark.circle.fill")
                             .foregroundStyle(.secondary)
                     }
                 }
+            }
+            .sheet(isPresented: $showAbandonSheet) {
+                VStack(spacing: 14) {
+                    Text(appState.lang == .zh ? "仅弹一次 · 倒计时 \(formatCountdown(abandonSecondsLeft))" : "24H ONE-TIME OFFER · \(formatCountdown(abandonSecondsLeft))")
+                        .font(.caption.monospaced().weight(.bold))
+                        .foregroundStyle(.orange)
+                    Text(appState.lang == .zh ? "不想办订阅？先用免费 7 天或一次性买断" : "Hate Subscriptions? Start 7 Days Free or Own Forever")
+                        .font(.title3.weight(.heavy))
+                        .multilineTextAlignment(.center)
+                    Button {
+                        Task {
+                            let ok = await storeManager.purchase(SharedConstants.lifetimeProductID, lang: appState.lang)
+                            if ok { showAbandonSheet = false; dismiss() }
+                        }
+                    } label: {
+                        Text(appState.lang == .zh ? "一次买断永久拥有 — \(storeManager.displayPrice(for: SharedConstants.lifetimeProductID, lang: appState.lang))" : "Own Lifetime Forever — \(storeManager.displayPrice(for: SharedConstants.lifetimeProductID, lang: appState.lang))")
+                            .font(.headline.weight(.bold))
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                            .background(Color(red: 0.06, green: 0.65, blue: 0.46), in: RoundedRectangle(cornerRadius: 14))
+                    }
+                    Button(appState.lang == .zh ? "先开通月卡体验 — \(storeManager.displayPrice(for: SharedConstants.monthlyProductID, lang: appState.lang))/月" : "Try Monthly — \(storeManager.displayPrice(for: SharedConstants.monthlyProductID, lang: appState.lang))/mo") {
+                        Task {
+                            let ok = await storeManager.purchase(SharedConstants.monthlyProductID, lang: appState.lang)
+                            if ok { showAbandonSheet = false; dismiss() }
+                        }
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    Button(appState.lang == .zh ? "不用了，继续免费使用" : "No thanks, keep using free") {
+                        showAbandonSheet = false
+                        dismiss()
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                }
+                .padding(22)
+                .presentationDetents([.medium])
             }
         }
     }
