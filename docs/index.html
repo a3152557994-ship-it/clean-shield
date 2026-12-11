@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>净盾 CleanShield — 6大手机品牌关广告 · 防摇一摇乱跳 · 防监听隐私体检台</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <title>净盾 CleanShield — 照片抹除GPS定位 · 6大手机品牌关广告 · 零权限Safari净盾</title>
   <meta name="description" content="100%纯本地离线：一键查清苹果iOS、小米澎湃、华为鸿蒙、OPPO、vivo、荣耀及30大常用App深藏的摇一摇跳转与个性化监听广告开关，附发图前抹除GPS定位工具。" />
   <style>
     :root {
@@ -165,11 +167,11 @@
         "@type": "Person",
         "name": "Yang He"
       },
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "offers": [
+        { "@type": "Offer", "name": "Free Core Privacy Shield & EXIF Scrubber", "price": "0", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "CleanShield Pro Annual (72% OFF)", "price": "4.99", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "CleanShield Pro Lifetime Unlock", "price": "12.99", "priceCurrency": "USD" }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -209,7 +211,7 @@
   <div class="wrap">
     <header>
       <div class="brand">
-        <div class="shield-badge">✓</div>
+        <img src="./icon.png" alt="净盾 CleanShield 3D 图标" style="width:42px;height:42px;border-radius:11px;box-shadow:0 6px 18px rgba(34,227,156,0.28);" />
         <span id="navTitle">净盾 CleanShield</span>
       </div>
       <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN / 中文</button>
@@ -217,9 +219,17 @@
 
     <section class="hero">
       <div>
-        <span class="pill" id="heroPill">🛡️ 100% 纯本地离线 · 不上传任何隐私</span>
-        <h1 id="heroTitle">治好手机「走路晃一下跳淘宝」与「刚聊完啥就推啥广告」</h1>
-        <p class="sub" id="heroSub">官方早把关停开关做好了，只是藏在 6~8 层菜单里。选你的手机品牌，3 分钟挨个打勾关停，还手机一生清净。</p>
+        <span class="pill" id="heroPill">🛡️ 100% 纯本地离线 · 发原图抹除家庭住址 GPS · 零权限 Safari 净盾</span>
+        <h1 id="heroTitle">治好手机「发原图泄露住址 GPS」、「走路摇一摇乱跳」与「Safari 弹窗」</h1>
+        <p class="sub" id="heroSub">官方早把关停开关做好了，只是藏在 6~8 层菜单里。选你的手机品牌，3 分钟挨个打勾关停；附带 15 秒 iOS 实机演示与网页在线离线抹除照片 EXIF 定位工具。</p>
+      </div>
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;">
+        <video src="./demo-15s.mp4" controls playsinline preload="metadata" style="width:200px;border-radius:16px;border:1px solid rgba(58,242,178,0.35);box-shadow:0 10px 26px rgba(0,0,0,0.4);background:#051010;" aria-label="净盾 CleanShield 15秒实机演示"></video>
+        <div style="flex:1;min-width:240px;">
+          <div style="font-size:0.86rem;color:var(--accent);font-weight:800;margin-bottom:6px;">🎬 15 秒实机预览 · iOS 版已上架全球 174 区 App Store</div>
+          <div style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">含 7 天免费试用年卡（72% OFF，每天不到 ¥0.10 / Less than $0.02/day，自动续订可随时在 Apple ID 取消）及一次性永久买断版。</div>
+          <a class="btn-primary" style="margin-top:0;" href="https://apps.apple.com/us/app/id6836843272" target="_blank" rel="noopener">🍎 前往 App Store 下载净盾 iOS 版</a>
+        </div>
       </div>
       <div>
         <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;">
@@ -499,5 +509,6 @@
 
     render();
   </script>
+  <script src="https://fixcat.a3152557994.workers.dev/widget.js" data-project="cleanshield" defer></script>
 </body>
 </html>
