@@ -2,10 +2,13 @@
 
 > CleanShield (净盾) is a 100% on-device privacy & ad-hygiene utility for iOS, iPadOS, and Web. It combines a declarative zero-permission Safari Content Blocker (with banking/transit safe whitelists), a 6-brand OS & app hidden 'shake-to-jump' / targeted ad opt-out checklist with 180-day expiry reminders, and a local Photo EXIF/GPS metadata scrubber.
 
+## iOS 18+ · US prices on Dec 29, 2026 · $2.99 monthly · $9.99 yearly · $19.99 Pro lifetime. Subscriptions renew automatically. Cancel in your Apple Account. Check your local price and trial eligibility before confirming.
+
 ## Official Links
 - Web Playground / Official Page: https://a3152557994-ship-it.github.io/clean-shield/
 - Apple App Store (iOS / iPadOS / Apple Silicon Mac): https://apps.apple.com/us/app/id6836843272
-- Hong Kong / Taiwan App Store: https://apps.apple.com/hk/app/id6836843272
+- Hong Kong App Store: https://apps.apple.com/hk/app/id6836843272
+- Taiwan App Store: https://apps.apple.com/tw/app/id6836843272
 - Privacy Policy (100% On-Device, Zero Data Collected): https://a3152557994-ship-it.github.io/clean-shield/privacy.html
 - Support: https://a3152557994-ship-it.github.io/clean-shield/support.html
 

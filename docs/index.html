@@ -158,7 +158,7 @@
       "@type": "SoftwareApplication",
       "name": "净盾 CleanShield — 手机防摇一摇乱跳·零权限Safari去广告·照片抹GPS定位",
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "iOS 17.0+, iPadOS 17.0+, Web PWA",
+      "operatingSystem": "iOS 18.0+, iPadOS 18.0+, Web PWA",
       "url": "https://a3152557994-ship-it.github.io/clean-shield/",
       "image": "https://a3152557994-ship-it.github.io/clean-shield/icon.png",
       "downloadUrl": "https://apps.apple.com/us/app/id6836843272",
@@ -168,10 +168,35 @@
         "name": "Yang He"
       },
       "offers": [
-        { "@type": "Offer", "name": "Free Core Privacy Shield & EXIF Scrubber", "price": "0", "priceCurrency": "USD" },
-        { "@type": "Offer", "name": "CleanShield Pro Annual (72% OFF)", "price": "4.99", "priceCurrency": "USD" },
-        { "@type": "Offer", "name": "CleanShield Pro Lifetime Unlock", "price": "12.99", "priceCurrency": "USD" }
-      ]
+    {
+        "@type": "Offer",
+        "name": "CleanShield download",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://apps.apple.com/us/app/id6836843272"
+    },
+    {
+        "@type": "Offer",
+        "name": "CleanShield Pro Monthly",
+        "price": "2.99",
+        "priceCurrency": "USD",
+        "eligibleRegion": "US"
+    },
+    {
+        "@type": "Offer",
+        "name": "CleanShield Pro Yearly",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "eligibleRegion": "US"
+    },
+    {
+        "@type": "Offer",
+        "name": "CleanShield Pro Lifetime",
+        "price": "19.99",
+        "priceCurrency": "USD",
+        "eligibleRegion": "US"
+    }
+]
     },
     {
       "@type": "FAQPage",
@@ -206,6 +231,18 @@
 }
   </script>
   <!-- SEO-AEO-END -->
+<style>
+ .regional{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0;font-size:14px}
+ .regional-btn{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:10px 8px;border-radius:8px;border:1px solid currentColor}
+ .regional-btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+ #purchase-note{margin:10px 0;line-height:1.62;font-size:14px;max-width:55ch;overflow-wrap:anywhere}
+ header,header>div,nav,.topbar,.nav-links,.nav-actions{flex-wrap:wrap}
+ .nav-actions .pill-btn{white-space:nowrap;line-height:1.48}
+ @media(max-width:560px){.nav-actions{gap:7px;width:100%;justify-content:flex-start}.nav-actions .pill-btn{font-size:12px;padding:8px 10px}.hero video{margin:auto}.regional{gap:7px}}
+ @media(max-width:480px){.nav-actions .pill-btn.primary{flex-basis:100%;text-align:center}}
+ video{max-width:100%}
+ @media(max-width:540px){.hero{padding:20px 16px}header{gap:12px}header>div{max-width:100%}h1{overflow-wrap:anywhere}.hero h1{font-size:clamp(25px,7vw,36px)}.cta-row a{white-space:normal}.hero-stats{flex-wrap:wrap}}
+ </style>
 </head>
 <body>
   <div class="wrap">
@@ -220,15 +257,15 @@
     <section class="hero">
       <div>
         <span class="pill" id="heroPill">🛡️ 100% 纯本地离线 · 发原图抹除家庭住址 GPS · 零权限 Safari 净盾</span>
-        <h1 id="heroTitle">治好手机「发原图泄露住址 GPS」、「走路摇一摇乱跳」与「Safari 弹窗」</h1>
+        <h1 id="heroTitle">分享照片前，先移除照片里的位置数据。</h1>
         <p class="sub" id="heroSub">官方早把关停开关做好了，只是藏在 6~8 层菜单里。选你的手机品牌，3 分钟挨个打勾关停；附带 15 秒 iOS 实机演示与网页在线离线抹除照片 EXIF 定位工具。</p>
       </div>
       <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;">
         <video src="./demo-15s.mp4" controls playsinline preload="metadata" style="width:200px;border-radius:16px;border:1px solid rgba(58,242,178,0.35);box-shadow:0 10px 26px rgba(0,0,0,0.4);background:#051010;" aria-label="净盾 CleanShield 15秒实机演示"></video>
-        <div style="flex:1;min-width:240px;">
-          <div style="font-size:0.86rem;color:var(--accent);font-weight:800;margin-bottom:6px;">🎬 15 秒实机预览 · iOS 版已上架全球 174 区 App Store</div>
-          <div style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">含 7 天免费试用年卡（72% OFF，每天不到 ¥0.10 / Less than $0.02/day，自动续订可随时在 Apple ID 取消）及一次性永久买断版。</div>
-          <a class="btn-primary" style="margin-top:0;" href="https://apps.apple.com/us/app/id6836843272" target="_blank" rel="noopener">🍎 前往 App Store 下载净盾 iOS 版</a>
+        <div style="flex:1;min-width:min(240px,100%);">
+          <div style="font-size:0.86rem;color:var(--accent);font-weight:800;margin-bottom:6px;">CleanShield · 15 秒功能预览 · iOS 18+</div>
+          <p id="purchase-note">美区美元参考价（2026-12-29） · 月订阅 $2.99 · 年订阅 $9.99 · Pro 买断 $19.99。订阅会自动续订，可在 Apple 账户取消。各地区价格及试用资格以购买确认页为准。</p>
+          <nav class="regional" aria-label="App Store">App Store <a class="regional-btn" target="_blank" rel="noopener" href="https://apps.apple.com/us/app/id6836843272">US</a><a class="regional-btn" target="_blank" rel="noopener" href="https://apps.apple.com/hk/app/id6836843272">香港 HK</a><a class="regional-btn" target="_blank" rel="noopener" href="https://apps.apple.com/tw/app/id6836843272">台灣 TW</a></nav>
         </div>
       </div>
       <div>
@@ -264,8 +301,8 @@
         <h3 id="iosCtaTitle">🍎 苹果 iPhone / iPad 专属：净盾 CleanShield App</h3>
         <p class="sub" id="iosCtaDesc">内置 Safari 零密码权限网页拦截（锁死高德地图/四大行/10086 铁白名单绝不断网）、微信 180 天开关失效自动提醒、桌面一步直达扫码/乘车码小组件。</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
-          <a class="btn-primary" style="margin-top:0;" href="https://apps.apple.com/hk/app/id6836843272" target="_blank" rel="noopener" id="iosCtaBtn">🍎 App Store 下载净盾 (港/台区)</a>
-          <a class="btn-outline" style="margin-top:0;" href="https://apps.apple.com/us/app/id6836843272" target="_blank" rel="noopener">🇺🇸 美区 US App Store</a>
+          <a class="btn-primary" style="margin-top:0;" href="https://apps.apple.com/hk/app/id6836843272" target="_blank" rel="noopener" id="iosCtaBtn">App Store · 香港 HK</a>
+          <a class="btn-outline" style="margin-top:0;" href="https://apps.apple.com/us/app/id6836843272" target="_blank" rel="noopener">US App Store</a><a class="btn-outline" href="https://apps.apple.com/tw/app/id6836843272" target="_blank" rel="noopener">台灣 TW</a>
         </div>
       </div>
 
@@ -403,14 +440,16 @@
 
     function render() {
       const zh = (LANG === 'zh');
-      document.getElementById('heroPill').textContent = zh ? '🛡️ 100% 纯本地离线 · 不上传任何隐私' : '🛡️ 100% On-Device Offline · Zero Data Uploaded';
-      document.getElementById('heroTitle').textContent = zh ? '治好手机「走路晃一下跳淘宝」与「刚聊完啥就推啥广告」' : 'Stop "Shake-to-Jump" Redirects & Creepy Targeted Phone Ads';
-      document.getElementById('heroSub').textContent = zh ? '官方早把关停开关做好了，只是藏在 6~8 层菜单里。选你的手机品牌，3 分钟挨个打勾关停，还手机一生清净。' : 'Phone makers hide ad & gyroscope switches 6 layers deep. Pick your phone brand below and turn them off in 3 minutes.';
+      document.getElementById("heroPill").textContent = !zh ? "On-device photo processing" : "照片在本机处理";
+      document.getElementById("heroTitle").textContent = !zh ? "Remove location metadata from a photo before you share it." : "分享照片前，先移除照片里的位置数据。";
+      document.documentElement.lang=(!zh)?"en":"zh-CN";
+      document.getElementById("purchase-note").textContent = !zh ? "US prices on Dec 29, 2026 · $2.99 monthly · $9.99 yearly · $19.99 Pro lifetime. Subscriptions renew automatically. Cancel in your Apple Account. Check your local price and trial eligibility before confirming." : "美区美元参考价（2026-12-29） · 月订阅 $2.99 · 年订阅 $9.99 · Pro 买断 $19.99。订阅会自动续订，可在 Apple 账户取消。各地区价格及试用资格以购买确认页为准。";
+      document.getElementById("heroSub").textContent = !zh ? "Try one photo in your browser. Save a copy and keep the original. The iOS app also includes Safari content blocking." : "在此试用单张照片清理，导出副本，原图保持不变。iOS 应用还提供 Safari 内容拦截。";
       document.getElementById('progLabel').textContent = zh ? '当前手机清净完成度' : 'Your Phone Privacy Hygiene';
       document.getElementById('posterBtn').textContent = zh ? '📸 一键保存本机防监听备忘卡 (PNG)' : '📸 Export Checklist Card (PNG)';
       document.getElementById('commonAppHeading').textContent = zh ? '🔥 全品牌必关：国民 App 深藏的「摇一摇 & 半年自动复活」开关' : '🔥 Must-Close Hidden Switches in Everyday Apps';
       document.getElementById('scrubTitle').textContent = zh ? '📍 发原图前：浏览器本地一键抹除照片 GPS 定位（零上传）' : '📍 Local Photo GPS & EXIF Scrubber (Zero Upload)';
-      document.getElementById('scrubDesc').textContent = zh ? '发原图会附带精确到小区楼栋的经纬度与手机型号。选一张照片直接在浏览器本地重绘剥离全部 EXIF 定位信息：' : 'Original photos leak exact home GPS coordinates. Strip all EXIF metadata locally in your browser:';
+      document.getElementById("scrubDesc").textContent = !zh ? "Photos may contain location and device data. Select a photo to create a new copy in your browser." : "照片可能包含位置及设备信息。选择一张图片以在浏览器中生成清理后的副本。";
 
       const tabsEl = document.getElementById('brandTabs');
       tabsEl.innerHTML = BRANDS.map(b => `
