@@ -131,7 +131,10 @@
       margin-top: 36px; text-align: center; color: var(--muted); font-size: 0.84rem;
     }
     footer a { color: var(--accent); margin: 0 8px; }
-  </style>
+
+#openFeedback{font:inherit;color:inherit;background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#openFeedback:disabled{opacity:.65}#feedbackStatus:empty{display:none}
+</style>
 
   <!-- SEO-AEO-START -->
   <link rel="canonical" href="https://a3152557994-ship-it.github.io/clean-shield/" />
@@ -380,7 +383,7 @@ header.topshop{margin-bottom:3px}
 <details><summary  data-zh="必须安装应用吗？">Can I do this without installing an app?</summary><p  data-zh="不必。可用本页工具生成副本，或在苹果照片中管理位置信息。请保留原件并检查将要发出的文件。">Yes. Use the web tool here or review location metadata in Apple Photos. Keep the original and inspect the file you plan to send.</p></details>
 <details><summary  data-zh="把清单勾完，手机里的设置会自动变吗？">Does a completed checklist change my phone?</summary><p  data-zh="不会。勾选仅用于记录你已检查的项目。网页无法读取或更改手机设置，菜单位置也因版本而异。">No. Your checkmarks track what you have reviewed. The website cannot read or change your device settings. Menu names vary by version.</p></details>
 <a href="https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web" data-zh="苹果官方的照片位置说明 ↗">Apple guide to photo location data ↗</a></section><section class="explain"><h2  data-zh="比较功能和费用">Compare features and costs</h2><div class="sister"><a href="./vs-adguard-1blocker.html" data-zh="CleanShield vs AdGuard &amp;amp; 1Blocker">CleanShield vs AdGuard &amp;amp; 1Blocker</a></div></section></main><aside id="studio-portfolio" class="sister"><span  data-zh="同一工作室的应用">More from this studio</span> <a href="https://a3152557994-ship-it.github.io/purescan/" data-zh="配料照妖镜">PureScan</a><a href="https://a3152557994-ship-it.github.io/waitcam/" data-zh="等片相机">WaitCam</a><a href="https://a3152557994-ship-it.github.io/cupsnap/" data-zh="贴一杯">CupSnap</a></aside>
-<footer class="sister"><a href="./privacy.html" data-zh="隐私政策">Privacy</a><a href="./terms.html" data-zh="使用条款">Terms</a><a href="https://a3152557994-ship-it.github.io/opc-tools/" data-zh="更多工具">More tools</a></footer>
+<footer class="sister"><a href="./privacy.html" data-zh="隐私政策">Privacy</a><a href="./terms.html" data-zh="使用条款">Terms</a><a href="https://a3152557994-ship-it.github.io/opc-tools/" data-zh="更多工具">More tools</a><button id="openFeedback" type="button" data-zh="意见反馈" data-project="cleanshield">Feedback (中文)</button><span id="feedbackStatus" role="status"></span></footer>
 </div>
 <script>
 'use strict';
@@ -500,6 +503,35 @@ function localize(){renderList();message()}
 
 setLanguage(zh);
 </script>
-<script src="https://fixcat.a3152557994.workers.dev/widget.js" data-project="cleanshield" defer></script>
+<script>
+(() => {
+ const trigger=$('openFeedback'),message=$('feedbackStatus');
+ let pending=false;
+ const release=()=>{pending=false;trigger.disabled=false;trigger.removeAttribute('aria-busy');message.textContent=''};
+ const failed=()=>{release();message.textContent=pick('Feedback did not load. Please try again.','反馈暂时未加载，请稍后重试。')};
+ const show=()=>{
+   release();
+   if(!window.FixCat?.open)return failed();
+   window.FixCat.open('submit');
+ };
+ trigger.addEventListener('click',()=>{
+   if (pending)return;
+   if (window.FixCat?.open)return show();
+   pending=true;
+   trigger.disabled=true;
+   trigger.setAttribute('aria-busy','true');
+   message.textContent=pick('Loading feedback…','正在打开反馈…');
+   const script=document.createElement('script');
+   script.dataset.project=trigger.dataset.project;
+   script.dataset.launcher='hidden';
+   script.src='https://fixcat.a3152557994.workers.dev/widget.js';
+   script.referrerPolicy='no-referrer';
+   const timer=setTimeout(()=>{script.onload=null;script.onerror=null;failed()},13000);
+   script.onerror=()=>{clearTimeout(timer);script.remove();failed()};
+   script.onload=()=>{clearTimeout(timer);show()};
+   document.body.appendChild(script);
+ });
+})();
+</script>
 </body>
 </html>
